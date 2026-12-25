@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ollama-doctor"
+version = "1.0.0"
+description = "One-command diagnostics for Ollama installations: server, disk, models, GPU, Modelfiles."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "Om Yadao" }]
+keywords = ["ollama", "llm", "diagnostics", "cli", "devtools"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/Yad4o/ollama-doctor"
+Issues = "https://github.com/Yad4o/ollama-doctor/issues"
+
+[project.scripts]
+ollama-doctor = "ollama_doctor.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ollama_doctor*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
