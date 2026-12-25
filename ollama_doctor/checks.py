@@ -21,6 +21,11 @@ PASS = "PASS"
 FAIL = "FAIL"
 WARN = "WARN"
 
+# Do not read files larger than this as candidate Modelfiles. Prevents
+# multi-gigabyte binary model files (.safetensors, .gguf, …) from being
+# slurped into memory just to look for a "FROM" line.
+MAX_MODFILE_BYTES = 5 * 1024 * 1024  # 5 MB
+
 
 @dataclass
 class CheckResult:
@@ -221,6 +226,8 @@ def check_modelfiles(ctx: Context) -> CheckResult:
         if not path.is_file():
             continue
         try:
+            if path.stat().st_size > MAX_MODFILE_BYTES:
+                continue  # skip large binary model files entirely
             text = path.read_text(errors="replace")
         except OSError:
             continue
